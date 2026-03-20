@@ -93,8 +93,8 @@ function Dashboard({data}){
 
   // Phase summaries — calculated directly, not from phaseTable (avoids boundary tranche issues)
   const p1=useMemo(()=>{const cb=interpBs(SOLD_CAJAS),cu=cb/tc,oT=costOpe*SOLD_LBS,tC=cu+oT,cpl=tC/SOLD_LBS;return{totalCost:tC,costPerLb:cpl,profit:SOLD_REVENUE-tC,marginLb:SOLD_AVG-cpl,mp:cb/(tc*SOLD_LBS)};},[tc,costOpe,interpBs,SOLD_CAJAS,SOLD_LBS,SOLD_REVENUE,SOLD_AVG]);
-  const p2s=useMemo(()=>{const lbs=unsold*LBS,costBs=TOTAL_BS-interpBs(SOLD_CAJAS),cu=costBs/tc,oT=costOpe*lbs,tC=cu+oT,cpl=tC/lbs,rev=avgP2*lbs;return{cajas:Math.round(unsold),lbs,totalCost:tC,costPerLb:cpl,profit:rev-tC,marginLb:avgP2-cpl,breakeven:cpl,mp:costBs/(tc*lbs),revenue:rev};},[tc,costOpe,avgP2,unsold,interpBs,SOLD_CAJAS,TOTAL_BS]);
-  const p3s=useMemo(()=>{const lbs=buyQty3*LBS,costBs=buyQty3*buyPrice3,cu=costBs/tc,oT=costOpe*lbs,tC=cu+oT,cpl=tC/lbs,rev=avgP3*lbs;return{cajas:buyQty3,lbs,totalCost:tC,costPerLb:cpl,profit:rev-tC,marginLb:avgP3-cpl,breakeven:cpl,mp:costBs/(tc*lbs),revenue:rev};},[tc,costOpe,buyPrice3,buyQty3,avgP3]);
+  const p2s=useMemo(()=>{const lbs=unsold*LBS,costBs=TOTAL_BS-interpBs(SOLD_CAJAS),cu=costBs/tc,oT=costOpe*lbs,tC=cu+oT,cpl=tC/lbs,rev=globalP2*lbs;return{cajas:Math.round(unsold),lbs,totalCost:tC,costPerLb:cpl,profit:rev-tC,marginLb:globalP2-cpl,breakeven:cpl,mp:costBs/(tc*lbs),revenue:rev};},[tc,costOpe,globalP2,unsold,interpBs,SOLD_CAJAS,TOTAL_BS]);
+  const p3s=useMemo(()=>{const lbs=buyQty3*LBS,costBs=buyQty3*buyPrice3,cu=costBs/tc,oT=costOpe*lbs,tC=cu+oT,cpl=tC/lbs,rev=globalP3*lbs;return{cajas:buyQty3,lbs,totalCost:tC,costPerLb:cpl,profit:rev-tC,marginLb:globalP3-cpl,breakeven:cpl,mp:costBs/(tc*lbs),revenue:rev};},[tc,costOpe,buyPrice3,buyQty3,globalP3]);
   const zafra=useMemo(()=>{const tr=SOLD_REVENUE+p2s.revenue+p3s.revenue,tc2=p1.totalCost+p2s.totalCost+p3s.totalCost,tp=p1.profit+p2s.profit+p3s.profit;return{totalCost:tc2,totalRevenue:tr,totalProfit:tp,totalCajas:SOLD_CAJAS+Math.round(unsold)+buyQty3,marginPct:tr>0?(tp/tr*100):0};},[p1,p2s,p3s,buyQty3,unsold,SOLD_CAJAS,SOLD_REVENUE]);
   const be2=p2s.breakeven,be3=p3s.breakeven;
 
